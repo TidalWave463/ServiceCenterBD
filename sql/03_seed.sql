@@ -28,7 +28,7 @@ INSERT INTO Service (name, description, price) VALUES
 
 
 INSERT INTO Customer (name, phone_number, email) VALUES
-('Беззаказ Беззаказов', 5559999, 'no.orders@mail.ru');,
+('Беззаказ Беззаказов', 5559999, 'no.orders@mail.ru'),
 ('Мария Сидорова', 5550102, 'm.sidorova@gmail.com'),
 ('Сергей Кузнецов', 5550103, 'kuznetsov.s@yandex.ru'),
 ('Анна Попова', 5550104, 'anna_popova@mail.ru'),
