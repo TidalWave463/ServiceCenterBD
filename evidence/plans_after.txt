@@ -1,13 +1,9 @@
-| QUERY PLAN                                                                                                                                                                     |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Sort  (cost=1.01..1.01 rows=1 width=20) (actual time=0.013..0.014 rows=0 loops=1)                                                                                              |
-|   Sort Key: order_date                                                                                                                                                         |
-|   Sort Method: quicksort  Memory: 25kB                                                                                                                                         |
-|   Buffers: shared hit=1                                                                                                                                                        |
-|   ->  Seq Scan on orders o  (cost=0.00..1.00 rows=1 width=20) (actual time=0.006..0.007 rows=0 loops=1)                                                                        |
-|         Filter: ((order_date >= '2026-01-01 00:00:00'::timestamp without time zone) AND (order_date < '2026-02-15 00:00:00'::timestamp without time zone) AND (status_id = 3)) |
-|         Buffers: shared hit=1                                                                                                                                                  |
-| Planning:                                                                                                                                                                      |
-|   Buffers: shared hit=13                                                                                                                                                       |
-| Planning Time: 0.075 ms                                                                                                                                                        |
-| Execution Time: 0.050 ms                                                                                                                                                       |
+| QUERY PLAN                                                                                                                                                                   |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Index Scan using idx_orders_status_order_date on orders o  (cost=0.29..96.26 rows=149 width=20) (actual time=0.058..0.173 rows=146 loops=1)                                  |
+|   Index Cond: ((status_id = 3) AND (order_date >= '2026-01-01 00:00:00'::timestamp without time zone) AND (order_date < '2026-02-15 00:00:00'::timestamp without time zone)) |
+|   Buffers: shared hit=145 read=2                                                                                                                                             |
+| Planning:                                                                                                                                                                    |
+|   Buffers: shared hit=13                                                                                                                                                     |
+| Planning Time: 0.120 ms                                                                                                                                                      |
+| Execution Time: 0.200 ms                                                                                                                                                     |
