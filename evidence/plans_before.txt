@@ -1,13 +1,14 @@
 | QUERY PLAN                                                                                                                                                                     |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Sort  (cost=1.01..1.01 rows=1 width=20) (actual time=0.010..0.010 rows=0 loops=1)                                                                                              |
+| Sort  (cost=314.25..314.63 rows=149 width=20) (actual time=1.223..1.233 rows=146 loops=1)                                                                                      |
 |   Sort Key: order_date                                                                                                                                                         |
-|   Sort Method: quicksort  Memory: 25kB                                                                                                                                         |
-|   Buffers: shared hit=1                                                                                                                                                        |
-|   ->  Seq Scan on orders o  (cost=0.00..1.00 rows=1 width=20) (actual time=0.007..0.007 rows=0 loops=1)                                                                        |
+|   Sort Method: quicksort  Memory: 30kB                                                                                                                                         |
+|   Buffers: shared hit=98                                                                                                                                                       |
+|   ->  Seq Scan on orders o  (cost=0.00..308.88 rows=149 width=20) (actual time=0.022..1.183 rows=146 loops=1)                                                                  |
 |         Filter: ((order_date >= '2026-01-01 00:00:00'::timestamp without time zone) AND (order_date < '2026-02-15 00:00:00'::timestamp without time zone) AND (status_id = 3)) |
-|         Buffers: shared hit=1                                                                                                                                                  |
+|         Rows Removed by Filter: 11904                                                                                                                                          |
+|         Buffers: shared hit=98                                                                                                                                                 |
 | Planning:                                                                                                                                                                      |
-|   Buffers: shared hit=8                                                                                                                                                        |
-| Planning Time: 0.083 ms                                                                                                                                                        |
-| Execution Time: 0.035 ms                                                                                                                                                       |
+|   Buffers: shared hit=17                                                                                                                                                       |
+| Planning Time: 0.117 ms                                                                                                                                                        |
+| Execution Time: 1.263 ms                                                                                                                                                       |
