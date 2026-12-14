@@ -24,6 +24,7 @@ WHERE c.name ILIKE '%pro%'
    OR d.brand ILIKE '%pro%';
 
 
+SELECT o.id AS order_id,
        o.order_date,
        o.order_done_date,
        s.status,
