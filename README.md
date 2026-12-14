@@ -24,8 +24,6 @@ createdb -U postgres service_center_db
 pg_restore -U postgres -d service_center_db --no-owner backup/database.dump
 ```
 
-В репозитории не хранятся учетные данные и реальные пароли от СУБД. Для прикладных ролей в 08_roles.sql используются плейсхолдеры pass_*
-
 ## License
 
 ASV © Amongus sussy vent
