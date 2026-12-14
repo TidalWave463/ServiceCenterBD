@@ -1,28 +1,29 @@
-
-CREATE TABLE Customer (
+CREATE SCHEMA service_center;
+    
+CREATE TABLE service_center.Customer (
     id SERIAL PRIMARY KEY,
     name TEXT NOT NULL,
-    phone_number INT NOT NULL,
-    email TEXT NOT NULL
+    phone_number INT NOT NULL UNIQUE CHECK (phone_number == 11), 
+    email TEXT NOT NULL UNIQUE
 );
 
 
-CREATE TABLE Employees (
+CREATE TABLE service_center.Employees (
     id SERIAL PRIMARY KEY,
     name TEXT NOT NULL,
-    phone_number VARCHAR(11) NOT NULL,
-    email TEXT,
+    phone_number VARCHAR(11) NOT NULL UNIQUE,
+    email TEXT UNIQUE,
     join_date TIMESTAMP NOT NULL
 );
 
 
-CREATE TABLE Status (
+CREATE TABLE service_center.Status (
     id SERIAL PRIMARY KEY,
     status VARCHAR(20) NOT NULL
 );
 
 
-CREATE TABLE Service (
+CREATE TABLE service_center.Service (
     id SERIAL PRIMARY KEY,
     name TEXT NOT NULL,
     description TEXT NOT NULL,
@@ -30,16 +31,16 @@ CREATE TABLE Service (
 );
 
 
-CREATE TABLE Devices (
+CREATE TABLE service_center.Devices (
     id SERIAL PRIMARY KEY,
     customer_id INT NOT NULL REFERENCES Customer(id),
     model TEXT  NOT NULL,
-    serial_number VARCHAR(30) NOT NULL,
+    serial_number VARCHAR(30) NOT NULL UNIQUE,
     brand TEXT NOT NULL
 );
 
 
-CREATE TABLE Orders (
+CREATE TABLE service_center.Orders (
     id SERIAL PRIMARY KEY,
     customer_id INT NOT NULL REFERENCES Customer(id),
     device_id INT NOT NULL REFERENCES Devices(id),
@@ -50,7 +51,7 @@ CREATE TABLE Orders (
 );
 
 
-CREATE TABLE Order_services (
+CREATE TABLE service_center.Order_services (
     id SERIAL PRIMARY KEY,
     order_id INT NOT NULL REFERENCES Orders(id),
     service_id INT NOT NULL REFERENCES Service(id),
