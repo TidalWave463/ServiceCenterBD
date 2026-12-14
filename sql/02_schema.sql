@@ -54,6 +54,6 @@ CREATE TABLE Order_services (
     id SERIAL PRIMARY KEY,
     order_id INT NOT NULL REFERENCES Orders(id),
     service_id INT NOT NULL REFERENCES Service(id),
-    quantity INT NOT NULL,
+    quantity INT NOT NULL DEFAULT 1,
     price_at_order INT NOT NULL
 );
