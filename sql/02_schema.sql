@@ -46,7 +46,7 @@ CREATE TABLE Orders (
     empolyee_id INT NOT NULL REFERENCES Employees(id),
     status_id INT NOT NULL REFERENCES Status(id),
     order_date TIMESTAMP NOT NULL,
-    order_done_date TIMESTAMP NOT NULL
+    order_done_date TIMESTAMP
 );
 
 
